@@ -26,9 +26,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Fira Code"', 'monospace'],
-        display: ['"Fira Code"', 'monospace'],
-        mono: ['"Fira Code"', 'monospace'],
+        sans: ['Inter', 'sans-serif'],
+        display: ['Inter', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -69,6 +69,9 @@ export default {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      boxShadow: {
+        glow: '0 0 20px -5px hsl(var(--primary) / 0.5)',
       },
     },
   },

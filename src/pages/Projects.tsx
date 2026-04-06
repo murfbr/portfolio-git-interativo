@@ -1,9 +1,10 @@
 import { useState, useMemo } from 'react'
-import { Search, FolderGit2, Filter } from 'lucide-react'
+import { Search, FolderGit2, ListFilter } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { ProjectCard } from '@/components/ProjectCard'
 import { projectsData, type MaintenanceStatus } from '@/data/portfolio-data'
+import { Button } from '@/components/ui/button'
 
 const statusOptions: MaintenanceStatus[] = ['Active', 'Stable', 'Updating', 'Archived']
 
@@ -31,72 +32,72 @@ const Projects = () => {
   return (
     <div className="container py-12 md:py-20 animate-fade-in">
       <div className="max-w-2xl mb-12">
-        <h1 className="terminal-prompt text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
-          ls -la ./repositories
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
+          Projects
         </h1>
-        <p className="text-sm font-mono text-muted-foreground border-l-2 border-primary/50 pl-4 mt-6">
-          Exploring source code registry. Fetching project metadata from remote datastore. Use
-          filters to query specific technology stacks or maintenance states.
+        <p className="text-lg text-muted-foreground mt-4 leading-relaxed">
+          A showcase of my recent work in architecture, performance optimization, and distributed
+          systems. Use the filters to find specific technologies or statuses.
         </p>
       </div>
 
-      <div className="flex flex-col gap-6 mb-10 p-6 border border-border/50 bg-card/20 rounded-md">
+      <div className="flex flex-col gap-6 mb-10 p-6 border border-border/40 bg-card/40 rounded-3xl backdrop-blur-sm">
         <div className="relative w-full md:max-w-xl">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
-            placeholder="grep -i 'search_term'..."
-            className="pl-10 h-11 bg-background/50 border-primary/30 focus-visible:ring-primary/50 rounded-sm font-mono text-sm"
+            placeholder="Search projects by name or description..."
+            className="pl-11 h-12 bg-background/60 border-border/50 focus-visible:ring-primary/20 rounded-xl text-base"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
-        <div className="flex flex-col md:flex-row gap-6">
+        <div className="flex flex-col md:flex-row gap-8">
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold text-muted-foreground flex items-center gap-2">
-              <Filter className="h-3 w-3" /> LANGUAGE_FILTER
+            <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
+              <ListFilter className="h-4 w-4 text-muted-foreground" /> Language
             </h3>
             <div className="flex flex-wrap gap-2">
               <Badge
-                variant={selectedLang === null ? 'default' : 'outline'}
-                className={`cursor-pointer text-xs rounded-sm transition-colors ${selectedLang === null ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border hover:border-primary/50 hover:text-primary'}`}
+                variant={selectedLang === null ? 'default' : 'secondary'}
+                className={`cursor-pointer text-sm rounded-lg px-3 py-1 transition-all ${selectedLang === null ? 'bg-primary text-primary-foreground' : 'bg-secondary/60 hover:bg-secondary text-secondary-foreground font-normal'}`}
                 onClick={() => setSelectedLang(null)}
               >
-                ALL
+                All
               </Badge>
               {languages.map((lang) => (
                 <Badge
                   key={lang}
-                  variant={selectedLang === lang ? 'default' : 'outline'}
-                  className={`cursor-pointer text-xs rounded-sm transition-colors ${selectedLang === lang ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border hover:border-primary/50 hover:text-primary'}`}
+                  variant={selectedLang === lang ? 'default' : 'secondary'}
+                  className={`cursor-pointer text-sm rounded-lg px-3 py-1 transition-all ${selectedLang === lang ? 'bg-primary text-primary-foreground' : 'bg-secondary/60 hover:bg-secondary text-secondary-foreground font-normal'}`}
                   onClick={() => setSelectedLang(lang)}
                 >
-                  {lang.toUpperCase()}
+                  {lang}
                 </Badge>
               ))}
             </div>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold text-muted-foreground flex items-center gap-2">
-              <Filter className="h-3 w-3" /> STATUS_FILTER
+            <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
+              <ListFilter className="h-4 w-4 text-muted-foreground" /> Status
             </h3>
             <div className="flex flex-wrap gap-2">
               <Badge
-                variant={selectedStatus === null ? 'default' : 'outline'}
-                className={`cursor-pointer text-xs rounded-sm transition-colors ${selectedStatus === null ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border hover:border-primary/50 hover:text-primary'}`}
+                variant={selectedStatus === null ? 'default' : 'secondary'}
+                className={`cursor-pointer text-sm rounded-lg px-3 py-1 transition-all ${selectedStatus === null ? 'bg-primary text-primary-foreground' : 'bg-secondary/60 hover:bg-secondary text-secondary-foreground font-normal'}`}
                 onClick={() => setSelectedStatus(null)}
               >
-                ALL
+                All
               </Badge>
               {statusOptions.map((status) => (
                 <Badge
                   key={status}
-                  variant={selectedStatus === status ? 'default' : 'outline'}
-                  className={`cursor-pointer text-xs rounded-sm transition-colors ${selectedStatus === status ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border-border hover:border-primary/50 hover:text-primary'}`}
+                  variant={selectedStatus === status ? 'default' : 'secondary'}
+                  className={`cursor-pointer text-sm rounded-lg px-3 py-1 transition-all ${selectedStatus === status ? 'bg-primary text-primary-foreground' : 'bg-secondary/60 hover:bg-secondary text-secondary-foreground font-normal'}`}
                   onClick={() => setSelectedStatus(status)}
                 >
-                  {status.toUpperCase()}
+                  {status}
                 </Badge>
               ))}
             </div>
@@ -104,9 +105,10 @@ const Projects = () => {
         </div>
       </div>
 
-      <div className="mb-6 text-sm text-muted-foreground border-b border-border/50 pb-2 flex justify-between">
-        <span>total {filteredProjects.length} records found</span>
-        <span>drwxr-xr-x</span>
+      <div className="mb-6 text-sm text-muted-foreground flex justify-between items-center">
+        <span>
+          Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+        </span>
       </div>
 
       {filteredProjects.length > 0 ? (
@@ -116,24 +118,25 @@ const Projects = () => {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-20 text-center animate-fade-in border border-dashed border-border/50 bg-card/10">
-          <div className="mb-4">
-            <FolderGit2 className="h-12 w-12 text-muted-foreground opacity-50" />
+        <div className="flex flex-col items-center justify-center py-20 text-center animate-fade-in border border-dashed border-border/50 bg-card/20 rounded-3xl">
+          <div className="mb-4 p-4 bg-secondary/50 rounded-full">
+            <FolderGit2 className="h-8 w-8 text-muted-foreground" />
           </div>
-          <h3 className="text-xl font-semibold mb-2 text-foreground">ERR_NOT_FOUND</h3>
+          <h3 className="text-xl font-semibold mb-2 text-foreground">No projects found</h3>
           <p className="text-muted-foreground text-sm max-w-md">
-            Query returned 0 results. Check your filters or search parameters.
+            We couldn't find any projects matching your current filters. Try adjusting your search
+            criteria.
           </p>
           <Button
             variant="outline"
-            className="mt-6 border-primary/30 hover:border-primary hover:text-primary"
+            className="mt-6 rounded-full"
             onClick={() => {
               setSearch('')
               setSelectedLang(null)
               setSelectedStatus(null)
             }}
           >
-            Reset Query
+            Clear Filters
           </Button>
         </div>
       )}
