@@ -33,9 +33,10 @@ export const portfolioData = {
   profile: {
     name: 'Alexandre Silva',
     username: 'alexandre.dev',
-    role: 'Software Engineer & Vibecoding Specialist',
+    role: 'Software Engineer',
+    roleHighlight: 'Vibecoding Specialist',
     shortBio:
-      'Designing and building high-performance digital infrastructure. \nSpecialist in Google Cloud Platform, Firestore architecture, and modern scalable interfaces.',
+      'Designing and building high-performance digital infrastructure. Architecting elegant solutions on Google Cloud Platform and Firestore.',
     fullBio: `Hello. I am Alexandre, a software engineer obsessed with clean architecture, robust security protocols, and raw performance.\n\nWith a deep focus on Google Cloud Platform and Firestore, I build resilient backend architectures seamlessly integrated with modern frontend frameworks.\n\nMy philosophy is simple: write less code, build faster, and ensure every micro-interaction feels effortless. I specialize in the "Vibecoding" approach—optimizing for speed, elegance, and developer experience.`,
     email: 'hello@example.com',
     github: 'https://github.com',
@@ -97,9 +98,9 @@ export const portfolioData = {
 export const projectsData: Project[] = [
   {
     id: 'gcp-1',
-    name: 'realtime-sync-engine',
+    name: 'Realtime Sync Engine',
     description:
-      'A high-performance real-time synchronization engine built on top of Firestore and Google Cloud Functions. Features optimistic updates and offline persistence.',
+      'A high-performance synchronization layer built on a robust Firestore foundation. Delivers seamless state management with optimistic updates and robust offline persistence for mission-critical applications.',
     language: 'TypeScript',
     stars: 842,
     forks: 125,
@@ -127,9 +128,9 @@ export const projectsData: Project[] = [
   },
   {
     id: 'gcp-2',
-    name: 'vibe-analytics-dashboard',
+    name: 'Vibe Analytics',
     description:
-      'Elegant analytics dashboard rendering massive datasets in real-time. Uses GCP BigQuery for aggregation and Firestore for live client updates.',
+      'An elegant analytics dashboard designed to render massive datasets effortlessly. Leveraging the sheer power of GCP BigQuery for deep data aggregation, seamlessly piped into Firestore for sub-second live client updates.',
     language: 'React',
     stars: 530,
     forks: 89,
@@ -155,9 +156,9 @@ export const projectsData: Project[] = [
   },
   {
     id: 'gcp-3',
-    name: 'cloud-native-auth',
+    name: 'Cloud Native Identity',
     description:
-      'A modern identity and access management solution integrated with Firebase Auth and GCP Identity Platform. Includes multi-tenant support.',
+      'A sophisticated identity and access management solution integrated flawlessly with GCP Identity Platform. Provides a frictionless authentication experience while enforcing rigorous zero-trust security principles.',
     language: 'TypeScript',
     stars: 428,
     forks: 64,
@@ -184,9 +185,9 @@ export const projectsData: Project[] = [
   },
   {
     id: 'gcp-4',
-    name: 'serverless-image-pipeline',
+    name: 'Serverless Media Pipeline',
     description:
-      'Automated image optimization pipeline using Google Cloud Storage, Cloud Functions, and Vision API. Processes thousands of assets concurrently.',
+      'An automated, highly-available media processing pipeline. Orchestrated purely through Google Cloud Functions and Cloud Storage, it processes thousands of assets concurrently with minimal latency and zero operational overhead.',
     language: 'Node.js',
     stars: 312,
     forks: 40,

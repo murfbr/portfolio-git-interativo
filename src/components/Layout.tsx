@@ -1,25 +1,39 @@
 import { Outlet } from 'react-router-dom'
-import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar'
-import { AppSidebar } from './AppSidebar'
-import { CommandMenu } from './CommandMenu'
+import { Header } from './Header'
 
 export default function Layout() {
   return (
-    <SidebarProvider defaultOpen>
-      <AppSidebar />
-      <SidebarInset className="bg-background min-h-screen flex flex-col relative overflow-hidden">
-        {/* Subtle radial gradient background */}
-        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))] pointer-events-none"></div>
+    <div className="min-h-screen bg-background text-foreground flex flex-col relative selection:bg-foreground/20 selection:text-foreground">
+      {/* Sleek Vercel-like background glows */}
+      <div className="absolute inset-0 z-[-1] flex justify-center pointer-events-none overflow-hidden">
+        <div className="absolute -top-[20%] w-[120%] h-[50vh] bg-[radial-gradient(ellipse_at_top,rgba(120,119,198,0.15),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_70%)]"></div>
+        <div className="absolute top-0 w-full h-full bg-grid-black dark:bg-grid-white [mask-image:linear-gradient(to_bottom,white,transparent_80%)] opacity-30"></div>
+      </div>
 
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border/40 px-4 bg-background/60 backdrop-blur-md sticky top-0 z-50 supports-[backdrop-filter]:bg-background/40">
-          <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
-          <div className="flex-1" />
-          <CommandMenu />
-        </header>
-        <main className="flex-1 p-4 md:p-8 animate-fade-in overflow-x-hidden">
+      <Header />
+
+      <main className="flex-1 flex flex-col items-center w-full max-w-[1400px] mx-auto px-6 md:px-8 py-12 md:py-24 animate-fade-in-up">
+        <div className="w-full">
           <Outlet />
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+        </div>
+      </main>
+
+      <footer className="w-full py-8 border-t border-border/40 mt-auto bg-background/50 backdrop-blur-md">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground font-light">
+          <p>© {new Date().getFullYear()} Alexandre Silva. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-foreground transition-colors">
+              Twitter
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              GitHub
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   )
 }
