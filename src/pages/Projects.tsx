@@ -34,7 +34,7 @@ const Projects = () => {
         <h1 className="terminal-prompt text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
           ls -la ./repositories
         </h1>
-        <p className="text-base text-muted-foreground border-l-2 border-primary/50 pl-4 mt-6">
+        <p className="text-sm font-mono text-muted-foreground border-l-2 border-primary/50 pl-4 mt-6">
           Exploring source code registry. Fetching project metadata from remote datastore. Use
           filters to query specific technology stacks or maintenance states.
         </p>

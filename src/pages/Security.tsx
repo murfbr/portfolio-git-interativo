@@ -15,9 +15,9 @@ const Security = () => {
     <div className="container py-12 md:py-20 animate-fade-in">
       <div className="max-w-3xl mb-12">
         <h1 className="terminal-prompt text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
-          less ./security_protocols.txt
+          cat ./security_policy.md
         </h1>
-        <p className="text-base text-muted-foreground border-l-2 border-primary/50 pl-4 mt-6 leading-relaxed">
+        <p className="text-base text-muted-foreground border-l-2 border-primary/50 pl-4 mt-6 leading-relaxed font-mono text-sm">
           Security is not an afterthought; it is a foundational architectural requirement. This
           document outlines the standard operating procedures, maintenance flows, and cryptographic
           standards applied across all production systems.
@@ -40,14 +40,14 @@ const Security = () => {
                   secret managers (e.g., AWS Secrets Manager, Doppler).
                 </p>
                 <div className="bg-background/80 p-4 border border-border/50 rounded-sm font-mono text-xs">
-                  <div className="flex items-center gap-2 mb-2 text-green-500">
-                    <CheckCircle2 className="h-3 w-3" /> TLS 1.3 enforced for all transit.
+                  <div className="flex items-center gap-2 mb-2 text-primary">
+                    <CheckCircle2 className="h-3 w-3" /> [OK] TLS 1.3 enforced for all transit.
                   </div>
-                  <div className="flex items-center gap-2 mb-2 text-green-500">
-                    <CheckCircle2 className="h-3 w-3" /> HSTS headers preloaded.
+                  <div className="flex items-center gap-2 mb-2 text-primary">
+                    <CheckCircle2 className="h-3 w-3" /> [OK] HSTS headers preloaded.
                   </div>
-                  <div className="flex items-center gap-2 text-green-500">
-                    <CheckCircle2 className="h-3 w-3" /> Bcrypt/Argon2id for password hashing.
+                  <div className="flex items-center gap-2 text-primary">
+                    <CheckCircle2 className="h-3 w-3" /> [OK] Bcrypt/Argon2id for password hashing.
                   </div>
                 </div>
               </CardContent>

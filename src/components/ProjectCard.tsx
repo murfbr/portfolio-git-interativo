@@ -109,16 +109,16 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
         <div className="flex items-center gap-2 mb-2">
           <span
             className={cn(
-              'text-[10px] px-2 py-0.5 border flex items-center gap-1.5',
+              'text-[10px] px-2 py-0.5 border flex items-center gap-1.5 font-mono',
               statusCfg.bg,
               statusCfg.color,
             )}
           >
             <StatusIcon className="h-3 w-3" />
-            {statusCfg.label}
+            status: "{statusCfg.label.toLowerCase()}"
           </span>
-          <span className="text-xs text-muted-foreground border border-border/50 px-2 py-0.5 bg-background/50">
-            {project.maintenanceLogs.length > 0 ? project.maintenanceLogs[0].version : 'v1.0.0'}
+          <span className="text-[10px] text-muted-foreground border border-border/50 px-2 py-0.5 bg-background/50 font-mono">
+            v: "{project.maintenanceLogs.length > 0 ? project.maintenanceLogs[0].version : '1.0.0'}"
           </span>
         </div>
 
@@ -128,20 +128,20 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       </CardHeader>
 
       <CardContent className="py-4 flex-grow">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 font-mono">
           {project.topics.slice(0, 3).map((topic) => (
             <Badge
               key={topic}
               variant="outline"
-              className="text-[10px] bg-transparent border-primary/20 text-muted-foreground hover:text-primary hover:border-primary/50 font-normal"
+              className="text-[10px] bg-transparent border-primary/20 text-muted-foreground hover:text-primary hover:border-primary/50 font-normal rounded-sm"
             >
-              #{topic}
+              "{topic}"
             </Badge>
           ))}
           {project.topics.length > 3 && (
             <Badge
               variant="outline"
-              className="text-[10px] bg-transparent border-border text-muted-foreground font-normal"
+              className="text-[10px] bg-transparent border-border text-muted-foreground font-normal rounded-sm"
             >
               +{project.topics.length - 3}
             </Badge>

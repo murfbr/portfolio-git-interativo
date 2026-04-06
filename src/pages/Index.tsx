@@ -1,16 +1,9 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  BookOpen,
-  Code2,
-  Download,
-  GitBranch,
-  Star,
-  Users,
-  Terminal,
-} from 'lucide-react'
+import { ArrowRight, BookOpen, Download, GitBranch, Star, Users, Terminal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ProjectCard } from '@/components/ProjectCard'
+import { TechStackViewer } from '@/components/TechStackViewer'
+import { MaintenanceLogs } from '@/components/MaintenanceLogs'
 import { portfolioData, projectsData } from '@/data/portfolio-data'
 
 const Index = () => {
@@ -93,25 +86,13 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Marquee Section */}
-      <section className="w-full bg-card/20 py-10 border-y border-border/50 overflow-hidden relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background z-10 pointer-events-none"></div>
-        <div className="container mb-6">
-          <h2 className="text-sm font-semibold text-primary uppercase tracking-wider flex items-center gap-2">
-            <Code2 className="h-4 w-4" /> TECH_STACK_MODULES LOADED
-          </h2>
-        </div>
-        <div className="relative flex w-full flex-nowrap overflow-hidden">
-          <div className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-marquee gap-12">
-            {[...portfolioData.techStack, ...portfolioData.techStack].map((tech, i) => (
-              <div key={`${tech}-${i}`} className="flex items-center justify-center min-w-max">
-                <span className="text-xl font-display text-muted-foreground/60 hover:text-primary transition-colors cursor-default drop-shadow-sm">
-                  {tech}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Interactive System State (Tech Stack & Logs) */}
+      <section
+        className="container grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in-up"
+        style={{ animationDelay: '0.3s' }}
+      >
+        <TechStackViewer />
+        <MaintenanceLogs />
       </section>
 
       {/* Featured Projects */}
