@@ -8,6 +8,7 @@ import Index from './pages/Index'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
 import About from './pages/About'
+import Security from './pages/Security'
 import NotFound from './pages/NotFound'
 
 const App = () => (
@@ -22,6 +23,7 @@ const App = () => (
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/about" element={<About />} />
+            <Route path="/security" element={<Security />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -51,35 +51,52 @@ const About = () => {
 
   return (
     <div className="container py-12 md:py-20 animate-fade-in">
-      <div className="max-w-3xl mx-auto mb-16 text-center">
-        <h1 className="text-4xl font-display font-bold mb-6">Sobre Mim</h1>
-        <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden border-4 border-muted shadow-lg">
-          <img
-            src={portfolioData.profile.avatarUrl}
-            alt={portfolioData.profile.name}
-            className="w-full h-full object-cover"
-          />
+      <div className="max-w-3xl mx-auto mb-16 text-left">
+        <h1 className="terminal-prompt text-3xl md:text-4xl font-display font-bold mb-6 text-foreground">
+          cat about_me.md
+        </h1>
+        <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center mb-8 border border-border/50 bg-card/10 p-4 rounded-sm">
+          <div className="w-24 h-24 shrink-0 rounded-sm overflow-hidden border-2 border-primary/50 grayscale hover:grayscale-0 transition-all duration-500">
+            <img
+              src={portfolioData.profile.avatarUrl}
+              alt={portfolioData.profile.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-primary">{portfolioData.profile.name}</h2>
+            <p className="text-sm font-mono text-muted-foreground">
+              ID: {portfolioData.profile.username}
+            </p>
+            <p className="text-sm text-muted-foreground">{portfolioData.profile.role}</p>
+          </div>
         </div>
-        <p className="text-lg text-muted-foreground whitespace-pre-line text-left md:text-center">
-          {portfolioData.profile.fullBio}
-        </p>
+        <div className="bg-card/20 border border-border/50 p-6 rounded-sm">
+          <p className="text-sm md:text-base font-mono text-muted-foreground whitespace-pre-line leading-relaxed">
+            {portfolioData.profile.fullBio}
+          </p>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-16 lg:gap-24 mb-20">
         <div className="space-y-12">
           {/* Experience Timeline */}
           <section>
-            <h2 className="text-2xl font-display font-bold mb-6 flex items-center gap-2">
-              <Briefcase className="h-6 w-6 text-primary" /> Experiência
+            <h2 className="text-xl font-display font-bold mb-6 flex items-center gap-2 text-foreground">
+              <span className="text-primary mr-2">#</span> Execution_Log (Experience)
             </h2>
-            <div className="space-y-8 pl-4 border-l-2 border-muted relative">
+            <div className="space-y-8 pl-4 border-l border-primary/30 relative">
               {portfolioData.experience.map((exp, i) => (
                 <div key={i} className="relative">
-                  <span className="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-background"></span>
-                  <div className="mb-1 text-sm font-semibold text-primary">{exp.period}</div>
-                  <h3 className="text-xl font-bold">{exp.role}</h3>
-                  <div className="text-muted-foreground font-medium mb-2">{exp.company}</div>
-                  <p className="text-sm text-muted-foreground">{exp.description}</p>
+                  <span className="absolute -left-[21px] top-1 w-3 h-3 bg-background border-2 border-primary rounded-sm shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
+                  <div className="mb-1 text-xs font-mono font-semibold text-primary/80">
+                    {exp.period}
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">{exp.role}</h3>
+                  <div className="text-sm text-muted-foreground font-medium mb-2">
+                    {exp.company}
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{exp.description}</p>
                 </div>
               ))}
             </div>
@@ -87,16 +104,18 @@ const About = () => {
 
           {/* Education Timeline */}
           <section>
-            <h2 className="text-2xl font-display font-bold mb-6 flex items-center gap-2">
-              <GraduationCap className="h-6 w-6 text-primary" /> Educação
+            <h2 className="text-xl font-display font-bold mb-6 flex items-center gap-2 text-foreground">
+              <span className="text-primary mr-2">#</span> Training_Modules (Education)
             </h2>
-            <div className="space-y-8 pl-4 border-l-2 border-muted relative">
+            <div className="space-y-8 pl-4 border-l border-primary/30 relative">
               {portfolioData.education.map((edu, i) => (
                 <div key={i} className="relative">
-                  <span className="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-background"></span>
-                  <div className="mb-1 text-sm font-semibold text-primary">{edu.period}</div>
-                  <h3 className="text-xl font-bold">{edu.degree}</h3>
-                  <div className="text-muted-foreground font-medium">{edu.institution}</div>
+                  <span className="absolute -left-[21px] top-1 w-3 h-3 bg-background border-2 border-primary rounded-sm shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
+                  <div className="mb-1 text-xs font-mono font-semibold text-primary/80">
+                    {edu.period}
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">{edu.degree}</h3>
+                  <div className="text-sm text-muted-foreground font-medium">{edu.institution}</div>
                 </div>
               ))}
             </div>
@@ -105,10 +124,10 @@ const About = () => {
 
         {/* Contact Form */}
         <div>
-          <h2 className="text-2xl font-display font-bold mb-6 flex items-center gap-2">
-            <Mail className="h-6 w-6 text-primary" /> Fale Comigo
+          <h2 className="text-xl font-display font-bold mb-6 flex items-center gap-2 text-foreground">
+            <span className="text-primary mr-2">#</span> Open_Socket (Contact)
           </h2>
-          <div className="glass-card p-6 sm:p-8 rounded-xl">
+          <div className="glass-card p-6 sm:p-8 rounded-sm border-border/50">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -116,11 +135,13 @@ const About = () => {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome</FormLabel>
+                      <FormLabel className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                        Name_Var
+                      </FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="Seu nome completo"
-                          className="bg-background/50"
+                          placeholder="Enter string..."
+                          className="bg-background/50 border-primary/20 focus-visible:ring-primary/50 rounded-sm font-mono text-sm"
                           {...field}
                         />
                       </FormControl>
@@ -133,11 +154,13 @@ const About = () => {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>E-mail</FormLabel>
+                      <FormLabel className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                        Email_Var
+                      </FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="voce@exemplo.com"
-                          className="bg-background/50"
+                          placeholder="user@host.com"
+                          className="bg-background/50 border-primary/20 focus-visible:ring-primary/50 rounded-sm font-mono text-sm"
                           {...field}
                         />
                       </FormControl>
@@ -150,11 +173,13 @@ const About = () => {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Mensagem</FormLabel>
+                      <FormLabel className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                        Payload
+                      </FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Como posso te ajudar?"
-                          className="min-h-[150px] bg-background/50 resize-y"
+                          placeholder="Input transmission..."
+                          className="min-h-[150px] bg-background/50 resize-y border-primary/20 focus-visible:ring-primary/50 rounded-sm font-mono text-sm"
                           {...field}
                         />
                       </FormControl>
@@ -162,12 +187,16 @@ const About = () => {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full h-11" disabled={isSubmitting}>
+                <Button
+                  type="submit"
+                  className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 border border-transparent hover:border-primary/50 rounded-sm"
+                  disabled={isSubmitting}
+                >
                   {isSubmitting ? (
-                    'Enviando...'
+                    'Transmitting...'
                   ) : (
                     <>
-                      Enviar Mensagem
+                      POST /api/contact
                       <Send className="ml-2 h-4 w-4" />
                     </>
                   )}
@@ -176,18 +205,18 @@ const About = () => {
             </Form>
 
             <div className="mt-8 pt-8 border-t border-border/50 space-y-4">
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <Mail className="h-5 w-5" />
+              <div className="flex items-center gap-3 text-sm text-muted-foreground font-mono">
+                <Mail className="h-4 w-4 text-primary" />
                 <a
                   href={`mailto:${portfolioData.profile.email}`}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-primary transition-colors underline decoration-primary/30 underline-offset-4"
                 >
                   {portfolioData.profile.email}
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <MapPin className="h-5 w-5" />
-                <span>Remoto / São Paulo, BR</span>
+              <div className="flex items-center gap-3 text-sm text-muted-foreground font-mono">
+                <MapPin className="h-4 w-4 text-primary" />
+                <span>LOC: 127.0.0.1 (Remote)</span>
               </div>
             </div>
           </div>

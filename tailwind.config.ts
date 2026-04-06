@@ -26,8 +26,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Space Grotesk', 'sans-serif'],
+        sans: ['"Fira Code"', 'monospace'],
+        display: ['"Fira Code"', 'monospace'],
+        mono: ['"Fira Code"', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border))',

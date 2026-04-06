@@ -1,5 +1,14 @@
 import { Link } from 'react-router-dom'
-import { Star, GitFork, ExternalLink, Github } from 'lucide-react'
+import {
+  Star,
+  GitFork,
+  ExternalLink,
+  Github,
+  Activity,
+  ShieldCheck,
+  Clock,
+  Archive,
+} from 'lucide-react'
 import {
   Card,
   CardContent,
@@ -9,15 +18,47 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { type Project } from '@/data/portfolio-data'
+import { type Project, type MaintenanceStatus } from '@/data/portfolio-data'
 import { cn } from '@/lib/utils'
 
 const languageColors: Record<string, string> = {
-  TypeScript: 'bg-blue-500',
-  JavaScript: 'bg-yellow-400',
-  Python: 'bg-green-500',
-  HTML: 'bg-orange-500',
-  CSS: 'bg-blue-300',
+  TypeScript: 'text-blue-400',
+  JavaScript: 'text-yellow-400',
+  Python: 'text-green-500',
+  Go: 'text-cyan-400',
+  PHP: 'text-indigo-400',
+  HTML: 'text-orange-500',
+  CSS: 'text-blue-300',
+}
+
+const statusConfig: Record<
+  MaintenanceStatus,
+  { icon: any; color: string; bg: string; label: string }
+> = {
+  Active: {
+    icon: Activity,
+    color: 'text-green-500',
+    bg: 'bg-green-500/10 border-green-500/20',
+    label: 'ACTIVE',
+  },
+  Stable: {
+    icon: ShieldCheck,
+    color: 'text-blue-500',
+    bg: 'bg-blue-500/10 border-blue-500/20',
+    label: 'STABLE',
+  },
+  Updating: {
+    icon: Clock,
+    color: 'text-yellow-500',
+    bg: 'bg-yellow-500/10 border-yellow-500/20',
+    label: 'UPDATING',
+  },
+  Archived: {
+    icon: Archive,
+    color: 'text-muted-foreground',
+    bg: 'bg-muted border-border',
+    label: 'ARCHIVED',
+  },
 }
 
 interface ProjectCardProps {
@@ -26,23 +67,31 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, className }: ProjectCardProps) {
-  const dotColor = languageColors[project.language] || 'bg-gray-400'
+  const langColor = languageColors[project.language] || 'text-muted-foreground'
+  const StatusIcon = statusConfig[project.maintenanceStatus].icon
+  const statusCfg = statusConfig[project.maintenanceStatus]
 
   return (
     <Card className={cn('glass-card flex flex-col h-full overflow-hidden group', className)}>
-      <CardHeader className="pb-4">
-        <div className="flex justify-between items-start mb-2">
-          <Link to={`/projects/${project.id}`} className="hover:underline decoration-primary">
-            <CardTitle className="text-xl line-clamp-1">{project.name}</CardTitle>
+      <CardHeader className="pb-4 border-b border-border/30 bg-muted/10">
+        <div className="flex justify-between items-start mb-3 gap-2">
+          <Link
+            to={`/projects/${project.id}`}
+            className="hover:text-primary transition-colors flex-1"
+          >
+            <CardTitle className="text-lg line-clamp-1 font-mono tracking-tight flex items-center gap-2">
+              <span className="text-primary font-light">/</span>
+              {project.name}
+            </CardTitle>
           </Link>
-          <div className="flex gap-2">
+          <div className="flex gap-2 shrink-0">
             <a
               href={project.html_url}
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
             >
-              <Github className="h-5 w-5" />
+              <Github className="h-4 w-4" />
             </a>
             {project.homepage && (
               <a
@@ -51,42 +100,67 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
                 rel="noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
-                <ExternalLink className="h-5 w-5" />
+                <ExternalLink className="h-4 w-4" />
               </a>
             )}
           </div>
         </div>
-        <CardDescription className="line-clamp-2 h-10">{project.description}</CardDescription>
+
+        <div className="flex items-center gap-2 mb-2">
+          <span
+            className={cn(
+              'text-[10px] px-2 py-0.5 border flex items-center gap-1.5',
+              statusCfg.bg,
+              statusCfg.color,
+            )}
+          >
+            <StatusIcon className="h-3 w-3" />
+            {statusCfg.label}
+          </span>
+          <span className="text-xs text-muted-foreground border border-border/50 px-2 py-0.5 bg-background/50">
+            {project.maintenanceLogs.length > 0 ? project.maintenanceLogs[0].version : 'v1.0.0'}
+          </span>
+        </div>
+
+        <CardDescription className="line-clamp-2 text-sm leading-relaxed min-h-[2.5rem] mt-2">
+          {project.description}
+        </CardDescription>
       </CardHeader>
 
-      <CardContent className="pb-4 flex-grow">
+      <CardContent className="py-4 flex-grow">
         <div className="flex flex-wrap gap-2">
           {project.topics.slice(0, 3).map((topic) => (
-            <Badge key={topic} variant="secondary" className="text-xs">
-              {topic}
+            <Badge
+              key={topic}
+              variant="outline"
+              className="text-[10px] bg-transparent border-primary/20 text-muted-foreground hover:text-primary hover:border-primary/50 font-normal"
+            >
+              #{topic}
             </Badge>
           ))}
           {project.topics.length > 3 && (
-            <Badge variant="secondary" className="text-xs">
+            <Badge
+              variant="outline"
+              className="text-[10px] bg-transparent border-border text-muted-foreground font-normal"
+            >
               +{project.topics.length - 3}
             </Badge>
           )}
         </div>
       </CardContent>
 
-      <CardFooter className="pt-0 flex items-center justify-between text-sm text-muted-foreground border-t border-border/50 mt-auto p-4 bg-muted/20">
-        <div className="flex items-center gap-1.5">
-          <span className={cn('w-2.5 h-2.5 rounded-full', dotColor)} />
-          <span>{project.language}</span>
+      <CardFooter className="pt-0 flex items-center justify-between text-xs text-muted-foreground border-t border-border/50 p-4 bg-muted/5">
+        <div className="flex items-center gap-2">
+          <span className={cn('font-medium', langColor)}>{project.language}</span>
         </div>
 
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1 hover:text-foreground transition-colors">
-            <Star className="h-4 w-4" />
+            <Star className="h-3 w-3" />
             <span>{project.stars}</span>
           </div>
           <div className="flex items-center gap-1 hover:text-foreground transition-colors">
-            <GitFork className="h-4 w-4" />
+            <GitFork className="h-3 w-3" />
             <span>{project.forks}</span>
           </div>
         </div>

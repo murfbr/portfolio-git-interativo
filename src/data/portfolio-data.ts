@@ -1,13 +1,42 @@
+export type MaintenanceStatus = 'Active' | 'Stable' | 'Updating' | 'Archived'
+
+export type MaintenanceLog = {
+  date: string
+  version: string
+  description: string
+}
+
+export type SecurityAudit = {
+  date: string
+  status: 'Passed' | 'Warning' | 'Failed'
+  findings: string
+}
+
+export type Project = {
+  id: string
+  name: string
+  description: string
+  language: string
+  stars: number
+  forks: number
+  updatedAt: string
+  html_url: string
+  homepage?: string
+  topics: string[]
+  readme: string
+  maintenanceStatus: MaintenanceStatus
+  maintenanceLogs: MaintenanceLog[]
+  securityAudits: SecurityAudit[]
+}
+
 export const portfolioData = {
   profile: {
     name: 'Alexandre Silva',
-    role: 'Desenvolvedor Full Stack & Entusiasta de Código',
+    username: 'root@dev',
+    role: 'Full Stack Engineer & SecOps Enthusiast',
     shortBio:
-      'Transformando ideias complexas em experiências digitais elegantes e escaláveis. Especialista em React, Node.js e ecossistema TypeScript.',
-    fullBio: `Olá! Sou o Alexandre, um desenvolvedor de software apaixonado por criar soluções que impactam positivamente a vida das pessoas. 
-    Com mais de 5 anos de experiência no desenvolvimento web, construí uma base sólida em tecnologias frontend e backend.
-    
-    Acredito no poder do código limpo, da arquitetura bem pensada e da melhoria contínua. Quando não estou codificando, você pode me encontrar contribuindo para projetos open-source ou escrevendo artigos sobre desenvolvimento web.`,
+      'Initializing system... \nBuilding resilient, secure, and high-performance digital infrastructure. \nSpecialist in TypeScript, Node.js, and Cloud Architecture.',
+    fullBio: `> whoami\n\nHello, world. I am Alexandre, a software engineer obsessed with clean architecture, robust security protocols, and raw performance.\n\nWith over 5 years of experience in the trenches of web development, I've built everything from high-concurrency API gateways to pixel-perfect, accessible frontends.\n\nI believe that code is only as good as its maintainability and security posture. When I'm not optimizing queries or patching vulnerabilities, I'm contributing to open-source or deep-diving into the latest cryptographic standards.`,
     email: 'alexandre.dev@example.com',
     github: 'https://github.com',
     linkedin: 'https://linkedin.com',
@@ -26,56 +55,43 @@ export const portfolioData = {
     'React',
     'Next.js',
     'Node.js',
-    'Tailwind CSS',
+    'Go',
     'PostgreSQL',
+    'Supabase',
     'Docker',
-    'GraphQL',
+    'Kubernetes',
     'AWS',
-    'Jest',
     'Git',
-    'Figma',
+    'Linux',
   ],
   education: [
     {
-      institution: 'Universidade Federal de Tecnologia',
-      degree: 'Bacharelado em Ciência da Computação',
+      institution: 'Federal University of Technology',
+      degree: 'B.S. Computer Science',
       period: '2016 - 2020',
     },
     {
-      institution: 'Rocketseat',
-      degree: 'Ignite - Trilha ReactJS & Node.js',
+      institution: 'Offensive Security',
+      degree: 'OSCP Certification',
       period: '2021',
     },
   ],
   experience: [
     {
       company: 'Tech Solutions S.A.',
-      role: 'Desenvolvedor Frontend Sênior',
-      period: '2022 - Presente',
+      role: 'Senior Frontend Engineer / Security Lead',
+      period: '2022 - Present',
       description:
-        'Liderando o desenvolvimento do design system corporativo e migração de sistemas legados para React e TypeScript.',
+        'Leading the development of corporate systems with strict security compliances. Implementing end-to-end encryption for sensitive data flows.',
     },
     {
       company: 'StartupInnova',
-      role: 'Desenvolvedor Full Stack',
+      role: 'Full Stack Developer',
       period: '2020 - 2022',
-      description: 'Desenvolvimento de APIs REST com Node.js e interfaces interativas com Vue.js.',
+      description:
+        'Architected REST APIs with Node.js and maintained the primary PostgreSQL databases.',
     },
   ],
-}
-
-export type Project = {
-  id: string
-  name: string
-  description: string
-  language: string
-  stars: number
-  forks: number
-  updatedAt: string
-  html_url: string
-  homepage?: string
-  topics: string[]
-  readme: string
 }
 
 export const projectsData: Project[] = [
@@ -83,67 +99,164 @@ export const projectsData: Project[] = [
     id: 'repo-1',
     name: 'ecommerce-dashboard',
     description:
-      'Um painel administrativo completo para e-commerces construído com React, Tremor e Tailwind CSS. Inclui gráficos de vendas, gestão de produtos e controle de estoque.',
+      'A comprehensive admin panel for e-commerce built with React and Tailwind CSS. Features real-time sales charts and secure inventory management.',
     language: 'TypeScript',
     stars: 342,
     forks: 45,
     updatedAt: '2023-11-15T10:00:00Z',
     html_url: 'https://github.com',
     homepage: 'https://demo-dashboard.com',
-    topics: ['react', 'dashboard', 'tailwind', 'typescript'],
-    readme: `# E-commerce Dashboard\n\nEste é um painel moderno para gestão de lojas virtuais.\n\n## Funcionalidades\n- Gestão de produtos\n- Análise de vendas\n- Autenticação segura`,
+    topics: ['react', 'dashboard', 'tailwind', 'typescript', 'supabase'],
+    maintenanceStatus: 'Active',
+    maintenanceLogs: [
+      { date: '2023-11-10', version: 'v2.1.0', description: 'Migrated auth to Supabase.' },
+      {
+        date: '2023-10-05',
+        version: 'v2.0.0',
+        description: 'Complete UI overhaul with Shadcn UI.',
+      },
+    ],
+    securityAudits: [
+      {
+        date: '2023-11-12',
+        status: 'Passed',
+        findings: 'No critical vulnerabilities. Updated JWT handling.',
+      },
+      {
+        date: '2023-09-01',
+        status: 'Warning',
+        findings: 'Outdated dependencies flagged by Dependabot. Resolved in v2.0.0.',
+      },
+    ],
+    readme: `# E-commerce Dashboard\n\nA modern, secure admin panel.\n\n## Features\n- Role-Based Access Control (RBAC)\n- Real-time Analytics\n- End-to-end type safety`,
   },
   {
     id: 'repo-2',
     name: 'api-gateway-node',
     description:
-      'API Gateway de alta performance feito em Node.js com suporte a rate limiting, balanceamento de carga e cache em memória usando Redis.',
+      'High-performance API Gateway in Node.js supporting rate limiting, load balancing, and Redis caching. Designed to withstand DDoS attempts.',
     language: 'JavaScript',
     stars: 215,
     forks: 89,
     updatedAt: '2023-10-20T14:30:00Z',
     html_url: 'https://github.com',
-    topics: ['nodejs', 'api-gateway', 'redis', 'microservices'],
-    readme: `# API Gateway\n\nSolução robusta para orquestração de microserviços.\n\n## Como usar\n\`\`\`bash\nnpm install\nnpm run start\n\`\`\``,
+    topics: ['nodejs', 'api-gateway', 'redis', 'security'],
+    maintenanceStatus: 'Stable',
+    maintenanceLogs: [
+      {
+        date: '2023-10-15',
+        version: 'v1.5.2',
+        description: 'Patched ReDoS vulnerability in regex parser.',
+      },
+      {
+        date: '2023-08-20',
+        version: 'v1.5.0',
+        description: 'Added dynamic rate limiting strategies.',
+      },
+    ],
+    securityAudits: [
+      {
+        date: '2023-10-18',
+        status: 'Passed',
+        findings: 'Penetration test passed for common OWASP Top 10 vectors.',
+      },
+    ],
+    readme: `# API Gateway\n\nRobust orchestration for microservices.\n\n## Usage\n\`\`\`bash\nnpm install\nnpm run start\n\`\`\``,
   },
   {
     id: 'repo-3',
-    name: 'portfolio-template',
+    name: 'vibe-coder-portfolio',
     description:
-      'Template minimalista para portfólios de desenvolvedores usando Next.js e Framer Motion para animações suaves.',
+      'Minimalist, terminal-themed portfolio template built with React, Vite, and Shadcn UI. Optimized for performance and developer aesthetics.',
     language: 'TypeScript',
     stars: 128,
     forks: 34,
     updatedAt: '2023-12-01T09:15:00Z',
     html_url: 'https://github.com',
-    homepage: 'https://portfolio-template.demo',
-    topics: ['nextjs', 'portfolio', 'framer-motion'],
-    readme: `# Portfolio Template\n\nCrie seu portfólio em minutos.`,
+    homepage: 'https://portfolio.demo',
+    topics: ['react', 'portfolio', 'terminal-theme'],
+    maintenanceStatus: 'Updating',
+    maintenanceLogs: [
+      {
+        date: '2023-12-01',
+        version: 'v0.9.0',
+        description: 'Implementing Security & Ops dashboard view.',
+      },
+    ],
+    securityAudits: [
+      {
+        date: '2023-11-30',
+        status: 'Passed',
+        findings: 'Static site evaluation: zero dynamic attack vectors exposed.',
+      },
+    ],
+    readme: `# Vibe Coder Portfolio\n\nShowcase your Git projects with style.`,
   },
   {
     id: 'repo-4',
-    name: 'python-data-analyzer',
+    name: 'go-auth-microservice',
     description:
-      'Ferramenta CLI para análise de grandes conjuntos de dados (CSV/JSON) com geração de relatórios automatizados em PDF.',
-    language: 'Python',
+      'A standalone authentication microservice written in Go. Handles JWT issuance, revocation, and OAuth2 flows with minimal latency.',
+    language: 'Go',
     stars: 512,
     forks: 120,
     updatedAt: '2023-11-28T16:45:00Z',
     html_url: 'https://github.com',
-    topics: ['python', 'data-science', 'cli', 'pandas'],
-    readme: `# Data Analyzer\n\nAnalise milhões de linhas em segundos usando Pandas.`,
+    topics: ['go', 'auth', 'microservice', 'jwt'],
+    maintenanceStatus: 'Active',
+    maintenanceLogs: [
+      {
+        date: '2023-11-25',
+        version: 'v3.1.0',
+        description: 'Added support for passkeys (WebAuthn).',
+      },
+      {
+        date: '2023-10-10',
+        version: 'v3.0.0',
+        description: 'Rewrote token storage engine to use encrypted Redis.',
+      },
+    ],
+    securityAudits: [
+      {
+        date: '2023-11-26',
+        status: 'Passed',
+        findings: 'Cryptographic review of token generation passed.',
+      },
+      {
+        date: '2023-09-15',
+        status: 'Failed',
+        findings:
+          'Discovered timing attack vulnerability in signature verification. Patched immediately.',
+      },
+    ],
+    readme: `# Go Auth Service\n\nBlazing fast authentication.`,
   },
   {
     id: 'repo-5',
-    name: 'react-native-fitness-app',
+    name: 'legacy-php-forum',
     description:
-      'Aplicativo mobile para acompanhamento de treinos diários e dietas, com integração a APIs de calorias.',
-    language: 'TypeScript',
+      'An old forum engine from my early days. Kept around as a historical artifact and a reminder of why we migrated to modern stacks.',
+    language: 'PHP',
     stars: 89,
     forks: 12,
-    updatedAt: '2023-09-05T11:20:00Z',
+    updatedAt: '2020-09-05T11:20:00Z',
     html_url: 'https://github.com',
-    topics: ['react-native', 'mobile', 'fitness'],
-    readme: `# Fitness App\n\nSeu companheiro de treino.`,
+    topics: ['php', 'legacy', 'archived'],
+    maintenanceStatus: 'Archived',
+    maintenanceLogs: [
+      {
+        date: '2020-09-05',
+        version: 'v1.12.4',
+        description: 'Final security patch applied. Project marked as read-only.',
+      },
+    ],
+    securityAudits: [
+      {
+        date: '2020-09-01',
+        status: 'Warning',
+        findings: 'Multiple legacy dependencies. Do not use in production.',
+      },
+    ],
+    readme: `# Legacy Forum\n\n**ARCHIVED**. Please use modern alternatives.`,
   },
 ]
