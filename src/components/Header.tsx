@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 const navItems = [
   { name: 'Home', path: '/' },
-  { name: 'Projects', path: '/projects' },
+  { name: 'Gallery', path: '/projects' },
   { name: 'About', path: '/about' },
 ]
 
@@ -29,19 +29,16 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-300',
-        scrolled ? 'glass-header' : 'bg-transparent border-transparent',
+        'fixed top-0 z-50 w-full transition-all duration-500',
+        scrolled
+          ? 'bg-background/70 backdrop-blur-xl border-b border-border/30'
+          : 'bg-transparent border-transparent py-2',
       )}
     >
       <div className="max-w-[1400px] mx-auto flex h-16 items-center justify-between px-6 md:px-8">
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 group hover:opacity-80 transition-opacity"
-        >
-          <div className="w-6 h-6 rounded-full bg-foreground flex items-center justify-center shadow-sm">
-            <div className="w-1.5 h-1.5 rounded-full bg-background" />
-          </div>
-          <span className="font-semibold text-sm tracking-tight text-foreground">
+        <Link to="/" className="flex items-center gap-3 group hover:opacity-80 transition-opacity">
+          <div className="w-5 h-5 rounded-full bg-foreground flex items-center justify-center shadow-sm transition-transform duration-500 group-hover:scale-90"></div>
+          <span className="font-medium text-sm tracking-tight text-foreground">
             {portfolioData.profile.username}
           </span>
         </Link>
@@ -55,14 +52,11 @@ export function Header() {
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  'text-sm font-medium transition-all hover:text-foreground relative py-1',
+                  'text-sm transition-all hover:text-foreground relative py-1 font-medium',
                   isActive ? 'text-foreground' : 'text-muted-foreground',
                 )}
               >
                 {item.name}
-                {isActive && (
-                  <span className="absolute -bottom-[22px] left-0 w-full h-[2px] bg-foreground animate-fade-in rounded-t-full" />
-                )}
               </Link>
             )
           })}
@@ -74,7 +68,7 @@ export function Header() {
             asChild
             variant="default"
             size="sm"
-            className="hidden sm:inline-flex rounded-full px-5 h-9 font-medium shadow-sm bg-foreground text-background hover:bg-foreground/90"
+            className="hidden sm:inline-flex rounded-full px-5 h-9 font-medium shadow-sm bg-foreground text-background hover:bg-foreground/90 transition-all"
           >
             <a href={`mailto:${portfolioData.profile.email}`}>Contact</a>
           </Button>
@@ -87,21 +81,19 @@ export function Header() {
                 size="icon"
                 className="hover:bg-transparent -mr-2 text-foreground"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5 stroke-[1.5]" />
                 <span className="sr-only">Menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent
               side="top"
-              className="w-full h-auto bg-background/95 backdrop-blur-xl border-b-border/40 px-6 py-8 shadow-2xl"
+              className="w-full h-auto bg-background/95 backdrop-blur-xl border-b border-border/30 px-6 py-8 shadow-2xl"
             >
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex justify-between items-center mb-10">
-                <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2.5">
-                  <div className="w-6 h-6 rounded-full bg-foreground flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-background" />
-                  </div>
-                  <span className="font-semibold text-sm tracking-tight text-foreground">
+                <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-foreground flex items-center justify-center" />
+                  <span className="font-medium text-sm tracking-tight text-foreground">
                     {portfolioData.profile.username}
                   </span>
                 </Link>
@@ -111,29 +103,31 @@ export function Header() {
                   onClick={() => setIsOpen(false)}
                   className="-mr-2 text-foreground hover:bg-transparent"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-5 w-5 stroke-[1.5]" />
                 </Button>
               </div>
-              <nav className="flex flex-col gap-8">
+              <nav className="flex flex-col gap-6">
                 {navItems.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
                     onClick={() => setIsOpen(false)}
                     className={cn(
-                      'text-2xl font-semibold tracking-tight transition-colors hover:text-foreground',
-                      location.pathname === item.path ? 'text-foreground' : 'text-muted-foreground',
+                      'text-3xl font-light tracking-tight transition-colors hover:text-foreground',
+                      location.pathname === item.path
+                        ? 'text-foreground font-medium'
+                        : 'text-muted-foreground',
                     )}
                   >
                     {item.name}
                   </Link>
                 ))}
-                <div className="h-px bg-border/40 my-2" />
+                <div className="h-px bg-border/40 my-4" />
                 <a
                   href={`mailto:${portfolioData.profile.email}`}
                   className="text-lg font-medium text-foreground py-2"
                 >
-                  Contact Me
+                  Start a Conversation
                 </a>
               </nav>
             </SheetContent>

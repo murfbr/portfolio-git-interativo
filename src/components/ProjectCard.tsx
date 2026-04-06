@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { ArrowRight } from 'lucide-react'
 import { type Project } from '@/data/portfolio-data'
 import { cn } from '@/lib/utils'
 
@@ -11,43 +10,40 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, className }: ProjectCardProps) {
   return (
-    <Card
+    <Link
+      to={`/projects/${project.id}`}
       className={cn(
-        'glass-card flex flex-col h-full group rounded-3xl relative overflow-hidden bg-gradient-to-b from-card/40 to-card/10 border-border/40 hover:border-border/80',
+        'group block p-8 rounded-3xl glass-card relative overflow-hidden transition-all duration-700 hover:-translate-y-1',
         className,
       )}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-foreground/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="flex justify-between items-start mb-6">
+        <h3 className="text-2xl font-medium tracking-tight text-foreground group-hover:text-foreground/80 transition-colors pr-8">
+          {project.name}
+        </h3>
+        <div className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-500 shrink-0">
+          <ArrowRight className="h-4 w-4 -rotate-45 group-hover:rotate-0 transition-transform duration-500" />
+        </div>
+      </div>
 
-      <CardHeader className="pb-4 relative z-10 px-8 pt-10">
-        <div className="flex justify-between items-start mb-4">
-          <div className="flex-1">
-            <CardTitle className="text-2xl font-semibold tracking-tight text-foreground group-hover:text-foreground/90 transition-colors">
-              {project.name}
-            </CardTitle>
-          </div>
-          <Link
-            to={`/projects/${project.id}`}
-            className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300 shrink-0 -mt-2 -mr-2"
-          >
-            <ArrowUpRight className="h-5 w-5" />
-          </Link>
+      <div className="space-y-6">
+        <div>
+          <p className="text-base leading-relaxed text-muted-foreground font-light">
+            {project.description}
+          </p>
         </div>
 
-        <CardDescription className="text-base leading-relaxed text-muted-foreground font-light pt-2">
-          {project.description}
-        </CardDescription>
-      </CardHeader>
+        <div className="pt-6 border-t border-border/40">
+          <span className="text-xs font-medium tracking-widest uppercase text-foreground/50 mb-2 block">
+            Impact
+          </span>
+          <p className="text-sm leading-relaxed text-foreground/80 font-light">{project.impact}</p>
+        </div>
+      </div>
 
-      <CardContent className="mt-auto px-8 pb-10 pt-4 relative z-10">
-        <div className="h-[1px] w-full bg-border/40 mb-6 group-hover:bg-border/60 transition-colors duration-300" />
-        <Link
-          to={`/projects/${project.id}`}
-          className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors flex items-center"
-        >
-          Explore Case Study
-        </Link>
-      </CardContent>
-    </Card>
+      <div className="absolute top-8 right-8 text-xs font-medium text-muted-foreground/50 pointer-events-none">
+        {project.year}
+      </div>
+    </Link>
   )
 }
